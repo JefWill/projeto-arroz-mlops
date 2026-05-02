@@ -1,0 +1,30 @@
+project:
+  name: "arroz-mlops-mlp"
+  random_state: 42
+
+data:
+  raw_path: "data/raw/rice_data.csv"
+  clean_path: "data/clean/rice_clean.csv"
+  train_path: "data/clean/train_data.csv"
+  test_path: "data/clean/test_data.csv"
+  target_col: "Class"
+  test_size: 0.2
+  missing_threshold: 0.5
+  # "median" é mais robusto a outliers que "mean" — justificativa no relatório
+  imputation_strategy: "median"
+
+feature_selection:
+  vif_threshold: 10.0
+
+training:
+  # Arquitetura MLP: 3 camadas ocultas (trade-off capacidade x overfitting)
+  hidden_sizes: [128, 64, 32]
+  # Dropout como regularizador — valor determinado empiricamente
+  dropout: 0.3
+  # Adam com lr=0.001 — padrão consolidado para MLPs em dados tabulares
+  learning_rate: 0.001
+  batch_size: 64
+  epochs: 100
+  # Paciência do Early Stopping
+  patience: 10
+  model_path: "best_model.pt"
